@@ -1,0 +1,8 @@
+antimicrobial_stewardship:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /usr/local/airflow/include/clinical_dwh.duckdb
+      schema: main
+      threads: 4

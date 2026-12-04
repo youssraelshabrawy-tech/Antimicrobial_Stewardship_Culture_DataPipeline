@@ -1,0 +1,9 @@
+﻿.astro/
+logs/
+__pycache__/
+*.pyc
+.env
+dbt/target/
+dbt/logs/
+*.duckdb
+*.duckdb.wal

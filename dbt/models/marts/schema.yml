@@ -1,0 +1,127 @@
+﻿version: 2
+
+models:
+  - name: dim_date
+    description: "Date dimension covering admissions, discharges, sampling, results, and administrations"
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+      - name: full_date
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_patient
+    description: "Patient demographic dimension"
+    columns:
+      - name: patient_key
+        tests:
+          - unique
+          - not_null
+      - name: patient_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_encounter
+    description: "Hospital encounter and admission details dimension"
+    columns:
+      - name: encounter_key
+        tests:
+          - unique
+          - not_null
+      - name: encounter_id
+        tests:
+          - unique
+          - not_null
+      - name: patient_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_key
+
+  - name: dim_specimen
+    description: "Anatomical sampling site dimension"
+    columns:
+      - name: specimen_key
+        tests:
+          - unique
+          - not_null
+      - name: site_of_sampling
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_isolate
+    description: "Isolated microorganism dimension"
+    columns:
+      - name: isolate_key
+        tests:
+          - unique
+          - not_null
+      - name: microorganism_name
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_antibiotic
+    description: "Antimicrobial agents dimension"
+    columns:
+      - name: antibiotic_key
+        tests:
+          - unique
+          - not_null
+      - name: antibiotic_name
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_clinical_records
+    description: "Unified clinical events fact table (Culture AST & Antibiotic Administrations)"
+    columns:
+      - name: clinical_event_key
+        tests:
+          - unique
+          - not_null
+      - name: patient_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_key
+      - name: encounter_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_encounter')
+                field: encounter_key
+      - name: event_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Culture_AST', 'Antibiotic_Administration']
+      - name: specimen_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_specimen')
+                field: specimen_key
+      - name: isolate_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_isolate')
+                field: isolate_key
+      - name: antibiotic_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_antibiotic')
+                field: antibiotic_key

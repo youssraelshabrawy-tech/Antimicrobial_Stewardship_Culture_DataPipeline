@@ -1,0 +1,15 @@
+name: antimicrobial_stewardship
+version: "1.0.0"
+config-version: 2
+profile: antimicrobial_stewardship
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  antimicrobial_stewardship:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
