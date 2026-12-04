@@ -1,6 +1,6 @@
 ﻿Overview
 ========
-
+![Project Roadmap](docs/project_roadmap.jpg)
 Welcome to Astronomer! This project was generated after you ran 'astro dev init' using the Astronomer CLI. This readme describes the contents of the project, as well as how to run Apache Airflow on your local machine.
 
 Project Contents
@@ -41,7 +41,6 @@ If you have an Astronomer account, pushing code to a Deployment on Astronomer is
 
 Contact
 =======
-![Project Roadmap](docs/project_roadmap.jpg)
 
 
 The Astronomer CLI is maintained with love by the Astronomer team. To report a bug or suggest a change, reach out to our support.
